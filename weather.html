@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:black;
+            color:white;
+        }
+        .app{
+            text-align:center;
+            font-size:25px;
+            font-weight:bold;
+        }
+        .input-value{
+            background-color: #1a1a1e;
+            border:1px solid black;
+            border-radius:10px;
+            padding:5px 12px;
+           
+
+        }
+        .b1{
+            background-color:red;
+            padding:6px 18px;
+            color:white;
+            border:none;
+            border-radius:10px;
+            
+            
+        }
+        
+        .b2{
+            background-color: #1a1a1e;
+            display:block;
+            margin:0 auto;
+            margin-top:40px;
+            padding:10px 60px;
+            border:none;
+            border-radius:15px;
+        }
+        #city-name{
+            font-size:25px;
+            font-weight:bold;
+            color:white;
+        }
+        #temp{
+            color:red;
+            font-size:30px;
+            font-weight:bold;
+        }
+        #weather{
+            color:white;
+            font-size:15px;
+        }
+        #humid{
+            color:white;
+        }
+      span{
+       display:flex;
+       justify-content:center;
+       gap:10px;
+      }
+    </style>
+</head>
+<body>
+    <p  class="app">Weather App</p>
+    <span>
+        <input type="text" placeholder="Enter city name...." class="input-value"> 
+        <button class="b1">Search</button>
+    </span>
+    <div>
+    <button class="b2">
+        
+        <p id="city-name">City:</p>
+        <p id="temp">Temperature:</p>
+        <p id="weather">Weather:</p>
+        <p id="humid">Humidity:</p>
+
+    </button>
+        </div>
+</body>
+<script>
+   document.querySelector('.b1').addEventListener('click',()=>{
+    const inputValue=document.querySelector('.input-value');
+   
+    
+    const apiKey='f1caab9ed3deca94567152ad0b43f486';
+    const city=inputValue.value;
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`).then(response=>response.json()).then(data=>{
+        console.log(data);
+         document.getElementById('city-name').textContent=inputValue.value;
+        document.getElementById('temp').textContent= data.main.temp + '°C';
+    document.getElementById('weather').textContent= data.weather[0].description;
+    document.getElementById('humid').textContent= data.main.humidity + '%';
+    })
+    
+   })
+</script>
+</html>
+
+ <!-- 
+
+f1caab9ed3deca94567152ad0b43f486 -->
